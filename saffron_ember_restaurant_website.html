@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Saffron & Ember | Seasonal Wood-Fired Dining</title>
+    
+    <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        charcoal: '#161513',
+                        charcoalLight: '#22201D',
+                        cream: '#FAF7F2',
+                        creamDark: '#F0EAE0',
+                        terracotta: '#C87D4B',
+                        terracottaDark: '#A86234',
+                        gold: '#D4AF37',
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom CSS for Animations & Subtle Editorial Touches -->
+    <style>
+        body {
+            background-color: #FAF7F2;
+            color: #161513;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, .font-serif {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Scroll Reveal Animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Hero Parallax/Overlay Texture */
+        .hero-bg {
+            background-image: linear-gradient(to bottom, rgba(22, 21, 19, 0.65), rgba(22, 21, 19, 0.85)),
+                              url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #161513;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #C87D4B;
+            border-radius: 4px;
+        }
+
+        /* Menu Item Transition */
+        .menu-item-card {
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+        .menu-item-card:hover {
+            transform: translateY(-2px);
+        }
+
+        /* Tab Active Indicator */
+        .menu-tab.active {
+            background-color: #161513;
+            color: #FAF7F2;
+            border-color: #161513;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-terracotta selection:text-white">
+
+    <!-- 1. Sticky Navigation Bar -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-charcoal/90 backdrop-blur-md border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Brand Logo -->
+                <a href="#hero" class="flex items-center space-x-2.5 group">
+                    <span class="w-9 h-9 rounded-full border border-gold/60 flex items-center justify-center text-gold group-hover:bg-gold group-hover:text-charcoal transition-colors">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17.657 18.657A8 8 0 016.343 7.343S7 9 9 10c0-2 .5-5 2.986-7C14 5 16.09 5.777 17.656 7.343A7.975 7.975 0 0120 13a7.975 7.975 0 01-2.343 5.657z"></path>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.879 16.121A3 3 0 1012.015 11L11 14H9c0 .768.293 1.536.879 2.121z"></path>
+                        </svg>
+                    </span>
+                    <span class="font-serif text-2xl font-semibold tracking-wide text-cream">Saffron <span class="text-terracotta">&amp;</span> Ember</span>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center space-x-8">
+                    <a href="#about" class="text-sm font-medium text-cream/80 hover:text-gold transition-colors">About</a>
+                    <a href="#menu" class="text-sm font-medium text-cream/80 hover:text-gold transition-colors">Menu</a>
+                    <a href="#specials" class="text-sm font-medium text-cream/80 hover:text-gold transition-colors">Specials</a>
+                    <a href="#reserve" class="text-sm font-medium text-cream/80 hover:text-gold transition-colors">Reserve</a>
+                    <a href="#contact" class="text-sm font-medium text-cream/80 hover:text-gold transition-colors">Contact</a>
+                    <a href="#reserve" class="px-5 py-2.5 rounded-full bg-terracotta hover:bg-terracottaDark text-white text-sm font-semibold transition-all shadow-lg shadow-terracotta/20">
+                        Book a Table
+                    </a>
+                </nav>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" aria-label="Toggle Menu" class="md:hidden p-2 rounded-lg text-cream hover:bg-white/10 transition-colors">
+                    <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                    <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-charcoalLight border-b border-white/10 px-4 pt-2 pb-6 space-y-2">
+            <a href="#about" class="mobile-link block px-3 py-2.5 rounded-lg text-cream/90 hover:bg-white/5 hover:text-gold transition-colors">About</a>
+            <a href="#menu" class="mobile-link block px-3 py-2.5 rounded-lg text-cream/90 hover:bg-white/5 hover:text-gold transition-colors">Menu</a>
+            <a href="#specials" class="mobile-link block px-3 py-2.5 rounded-lg text-cream/90 hover:bg-white/5 hover:text-gold transition-colors">Specials</a>
+            <a href="#reserve" class="mobile-link block px-3 py-2.5 rounded-lg text-cream/90 hover:bg-white/5 hover:text-gold transition-colors">Reserve</a>
+            <a href="#contact" class="mobile-link block px-3 py-2.5 rounded-lg text-cream/90 hover:bg-white/5 hover:text-gold transition-colors">Contact</a>
+            <a href="#reserve" class="mobile-link block mt-3 text-center px-5 py-3 rounded-full bg-terracotta text-white font-semibold">Book a Table</a>
+        </div>
+    </header>
+
+    <!-- 2. Full-Viewport Hero Section -->
+    <section id="hero" class="hero-bg min-h-screen flex items-center justify-center relative pt-20">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 text-center text-cream relative z-10 py-20">
+            <div class="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full border border-gold/40 bg-charcoal/50 backdrop-blur-sm mb-8">
+                <span class="w-1.5 h-1.5 rounded-full bg-gold"></span>
+                <span class="text-xs sm:text-sm uppercase tracking-[0.2em] text-gold font-medium">Seasonal Wood-Fired Dining</span>
+            </div>
+            
+            <h1 class="font-serif text-5xl sm:text-6xl md:text-7xl font-bold leading-tight mb-6 tracking-tight">
+                Where Flame Meets <span class="italic text-terracotta font-normal">Heritage</span> Flavor
+            </h1>
+            
+            <p class="text-base sm:text-lg md:text-xl text-cream/80 max-w-2xl mx-auto mb-10 font-light leading-relaxed">
+                An intimate culinary journey shaped by open-hearth embers, hand-harvested botanicals, and heirloom spices sourced directly from local farms.
+            </p>
+            
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#menu" class="w-full sm:w-auto px-8 py-4 rounded-full bg-cream text-charcoal font-semibold hover:bg-gold hover:text-charcoal transition-all duration-300 shadow-xl">
+                    Explore Menu
+                </a>
+                <a href="#reserve" class="w-full sm:w-auto px-8 py-4 rounded-full border border-cream/40 text-cream font-semibold hover:border-terracotta hover:bg-terracotta transition-all duration-300">
+                    Reserve a Table
+                </a>
+            </div>
+        </div>
+
+        <!-- Subtle Scroll Indicator -->
+        <a href="#about" aria-label="Scroll to About section" class="absolute bottom-8 left-1/2 -translate-x-1/2 text-cream/60 hover:text-gold transition-colors animate-bounce">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+            </svg>
+        </a>
+    </section>
+
+    <!-- 3. About / Our Story Section -->
+    <section id="about" class="py-24 bg-cream relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+                <!-- Left Image Card -->
+                <div class="lg:col-span-6 reveal">
+                    <div class="relative rounded-3xl overflow-hidden shadow-2xl group">
+                        <img 
+                            src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1000&q=80" 
+                            alt="Open hearth wood-fired cooking at Saffron & Ember" 
+                            onerror="this.src='https://placehold.co/800x900/22201D/D4AF37?text=Saffron+%26+Ember+Kitchen'"
+                            class="w-full h-[460px] sm:h-[540px] object-cover transform group-hover:scale-105 transition-transform duration-700"
+                        >
+                        <div class="absolute inset-0 bg-gradient-to-t from-charcoal/80 via-transparent to-transparent"></div>
+                        <div class="absolute bottom-6 left-6 right-6 bg-charcoal/85 backdrop-blur-md p-6 rounded-2xl border border-white/10">
+                            <p class="font-serif text-lg italic text-cream">"Fire is our oldest ingredient. It demands patience, respect, and the finest seasonal harvest."</p>
+                            <p class="text-xs uppercase tracking-widest text-gold mt-3">— Chef Aarav Nair, Founder</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Story Content -->
+                <div class="lg:col-span-6 reveal">
+                    <span class="text-xs uppercase tracking-[0.25em] text-terracotta font-semibold">Our Story</span>
+                    <h2 class="font-serif text-4xl sm:text-5xl font-bold text-charcoal mt-3 mb-6 leading-tight">
+                        Crafted Over Oak Embers, Served With Warmth
+                    </h2>
+                    <p class="text-charcoal/75 text-base sm:text-lg leading-relaxed mb-6">
+                        Born from a reverence for slow cooking and vibrant spice trails, <strong>Saffron &amp; Ember</strong> brings contemporary dining back to its elemental roots. Every evening, our custom brick hearth burns seasoned oak and tamarind wood to impart unmistakable warmth and smokiness to every plate.
+                    </p>
+                    <p class="text-charcoal/75 text-base leading-relaxed mb-10">
+                        We partner exclusively with regenerative farms, coastal day-boat fishers, and artisan potters so every detail—from the saffron threads in your broth to the stoneware beneath your fork—tells a story of craft.
+                    </p>
+
+                    <!-- Key Highlights -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 pt-8 border-t border-charcoal/10">
+                        <div class="bg-creamDark/60 p-5 rounded-2xl border border-charcoal/5">
+                            <div class="w-10 h-10 rounded-full bg-terracotta/15 text-terracotta flex items-center justify-center mb-3">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707"></path>
+                                </svg>
+                            </div>
+                            <h3 class="font-serif font-bold text-charcoal text-lg">100% Farm-to-Table</h3>
+                            <p class="text-xs text-charcoal/65 mt-1">Daily harvests from partner growers within 80 km.</p>
+                        </div>
+
+                        <div class="bg-creamDark/60 p-5 rounded-2xl border border-charcoal/5">
+                            <div class="w-10 h-10 rounded-full bg-terracotta/15 text-terracotta flex items-center justify-center mb-3">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M17.657 18.657A8 8 0 016.343 7.343S7 9 9 10c0-2 .5-5 2.986-7C14 5 16.09 5.777 17.656 7.343A7.975 7.975 0 0120 13a7.975 7.975 0 01-2.343 5.657z"></path>
+                                </svg>
+                            </div>
+                            <h3 class="font-serif font-bold text-charcoal text-lg">Open-Hearth Kitchen</h3>
+                            <p class="text-xs text-charcoal/65 mt-1">Wood-fired roasting, smoking, and blistered breads.</p>
+                        </div>
+
+                        <div class="bg-creamDark/60 p-5 rounded-2xl border border-charcoal/5">
+                            <div class="w-10 h-10 rounded-full bg-terracotta/15 text-terracotta flex items-center justify-center mb-3">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                                </svg>
+                            </div>
+                            <h3 class="font-serif font-bold text-charcoal text-lg">Curated Cellar</h3>
+                            <p class="text-xs text-charcoal/65 mt-1">Small-batch wines &amp; smoked botanical mocktails.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Interactive Menu Section -->
+    <section id="menu" class="py-24 bg-creamDark/50 border-y border-charcoal/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+                <span class="text-xs uppercase tracking-[0.25em] text-terracotta font-semibold">Seasonal Offerings</span>
+                <h2 class="font-serif text-4xl sm:text-5xl font-bold text-charcoal mt-3 mb-4">Our Menu</h2>
+                <p class="text-charcoal/70 text-sm sm:text-base">
+                    Thoughtfully balanced plates designed to be shared across the table. Prices are in INR (₹).
+                </p>
+            </div>
+
+            <!-- Category Filter Tabs -->
+            <div id="menu-tabs" class="flex flex-wrap justify-center gap-2 sm:gap-3 mb-12 reveal">
+                <button data-category="All" class="menu-tab active px-5 py-2.5 rounded-full text-sm font-medium border border-charcoal/15 bg-white text-charcoal hover:border-charcoal transition-all">All</button>
+                <button data-category="Starters" class="menu-tab px-5 py-2.5 rounded-full text-sm font-medium border border-charcoal/15 bg-white text-charcoal hover:border-charcoal transition-all">Starters</button>
+                <button data-category="Mains" class="menu-tab px-5 py-2.5 rounded-full text-sm font-medium border border-charcoal/15 bg-white text-charcoal hover:border-charcoal transition-all">Mains</button>
+                <button data-category="Wood-Fired" class="menu-tab px-5 py-2.5 rounded-full text-sm font-medium border border-charcoal/15 bg-white text-charcoal hover:border-charcoal transition-all">Wood-Fired</button>
+                <button data-category="Desserts" class="menu-tab px-5 py-2.5 rounded-full text-sm font-medium border border-charcoal/15 bg-white text-charcoal hover:border-charcoal transition-all">Desserts</button>
+                <button data-category="Drinks" class="menu-tab px-5 py-2.5 rounded-full text-sm font-medium border border-charcoal/15 bg-white text-charcoal hover:border-charcoal transition-all">Drinks</button>
+            </div>
+
+            <!-- Dietary Legend -->
+            <div class="flex flex-wrap justify-center items-center gap-4 text-xs text-charcoal/65 mb-8">
+                <span class="inline-flex items-center gap-1.5"><span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-semibold">V</span> Vegetarian</span>
+                <span class="inline-flex items-center gap-1.5"><span class="px-2 py-0.5 rounded bg-teal-100 text-teal-800 font-semibold">VG</span> Vegan</span>
+                <span class="inline-flex items-center gap-1.5"><span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 font-semibold">GF</span> Gluten-Free</span>
+                <span class="inline-flex items-center gap-1.5"><span class="px-2 py-0.5 rounded bg-rose-100 text-rose-800 font-semibold">Spicy</span> Heat</span>
+            </div>
+
+            <!-- Two-Column Menu Grid -->
+            <div id="menu-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Populated dynamically via JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Chef's Specials / Signature Dishes -->
+    <section id="specials" class="py-24 bg-charcoal text-cream">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-14 reveal">
+                <div>
+                    <span class="text-xs uppercase tracking-[0.25em] text-gold font-semibold">Signature Plates</span>
+                    <h2 class="font-serif text-4xl sm:text-5xl font-bold mt-3">Chef's Specials</h2>
+                </div>
+                <p class="text-cream/70 max-w-md mt-4 md:mt-0 text-sm sm:text-base">
+                    Limited evening preparations finished tableside over glowing charcoal and aromatic wood chips.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Special Card 1 -->
+                <article class="bg-charcoalLight rounded-3xl overflow-hidden border border-white/10 group reveal">
+                    <div class="relative h-64 overflow-hidden">
+                        <img 
+                            src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80" 
+                            alt="Ember-Roasted Lamb Rack"
+                            onerror="this.src='https://placehold.co/800x600/22201D/C87D4B?text=Ember-Roasted+Lamb'"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                        >
+                        <span class="absolute top-4 right-4 px-3 py-1 rounded-full bg-charcoal/85 backdrop-blur-sm text-gold text-xs font-semibold border border-gold/30">
+                            ₹1,450
+                        </span>
+                    </div>
+                    <div class="p-7">
+                        <span class="text-xs uppercase tracking-widest text-terracotta font-semibold">Hearth Roast</span>
+                        <h3 class="font-serif text-2xl font-bold mt-2 mb-3">Saffron &amp; Sumac Lamb Rack</h3>
+                        <p class="text-cream/70 text-sm leading-relaxed">
+                            Slow-smoked over oak embers, glazed with saffron-honey jus, served alongside charred heirloom carrots and whipped smoked garlic labneh.
+                        </p>
+                    </div>
+                </article>
+
+                <!-- Special Card 2 -->
+                <article class="bg-charcoalLight rounded-3xl overflow-hidden border border-white/10 group reveal">
+                    <div class="relative h-64 overflow-hidden">
+                        <img 
+                            src="https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?auto=format&fit=crop&w=800&q=80" 
+                            alt="Charred Tiger Prawns"
+                            onerror="this.src='https://placehold.co/800x600/22201D/C87D4B?text=Coastal+Tiger+Prawns'"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                        >
+                        <span class="absolute top-4 right-4 px-3 py-1 rounded-full bg-charcoal/85 backdrop-blur-sm text-gold text-xs font-semibold border border-gold/30">
+                            ₹1,180
+                        </span>
+                    </div>
+                    <div class="p-7">
+                        <span class="text-xs uppercase tracking-widest text-terracotta font-semibold">Coastal Fire</span>
+                        <h3 class="font-serif text-2xl font-bold mt-2 mb-3">Smoked Tellicherry Tiger Prawns</h3>
+                        <p class="text-cream/70 text-sm leading-relaxed">
+                            Day-boat prawns kissed by flame with crushed Tellicherry pepper, cultured saffron butter, curry leaf oil, and charred lime.
+                        </p>
+                    </div>
+                </article>
+
+                <!-- Special Card 3 -->
+                <article class="bg-charcoalLight rounded-3xl overflow-hidden border border-white/10 group reveal">
+                    <div class="relative h-64 overflow-hidden">
+                        <img 
+                            src="https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=800&q=80" 
+                            alt="Wild Mushroom & Truffle Flatbread"
+                            onerror="this.src='https://placehold.co/800x600/22201D/C87D4B?text=Truffle+Mushroom+Hearth'"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                        >
+                        <span class="absolute top-4 right-4 px-3 py-1 rounded-full bg-charcoal/85 backdrop-blur-sm text-gold text-xs font-semibold border border-gold/30">
+                            ₹890
+                        </span>
+                    </div>
+                    <div class="p-7">
+                        <span class="text-xs uppercase tracking-widest text-terracotta font-semibold">Vegetarian</span>
+                        <h3 class="font-serif text-2xl font-bold mt-2 mb-3">Wild Morel &amp; Saffron Risotto</h3>
+                        <p class="text-cream/70 text-sm leading-relaxed">
+                            Carnaroli rice simmered in Kashmir saffron broth, topped with wood-roasted morel mushrooms, aged parmesan crisp, and black truffle oil.
+                        </p>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. Table Reservation Section -->
+    <section id="reserve" class="py-24 bg-cream relative">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-white rounded-3xl shadow-xl border border-charcoal/5 p-8 sm:p-12 reveal">
+                <div class="text-center mb-10">
+                    <span class="text-xs uppercase tracking-[0.25em] text-terracotta font-semibold">Reservations</span>
+                    <h2 class="font-serif text-3xl sm:text-5xl font-bold text-charcoal mt-3 mb-3">Book Your Table</h2>
+                    <p class="text-charcoal/65 text-sm sm:text-base">
+                        Join us for lunch or dinner. For parties larger than 10, please call us directly.
+                    </p>
+                </div>
+
+                <form id="reservation-form" class="space-y-6" novalidate>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <!-- Guest Name -->
+                        <div>
+                            <label for="guest-name" class="block text-xs uppercase tracking-wider font-semibold text-charcoal/80 mb-2">Full Name *</label>
+                            <input type="text" id="guest-name" required placeholder="e.g., Meera Krishnan" class="w-full px-4 py-3 rounded-xl bg-cream/60 border border-charcoal/15 focus:border-terracotta focus:ring-2 focus:ring-terracotta/20 outline-none transition-all text-sm">
+                        </div>
+                        <!-- Email / Phone -->
+                        <div>
+                            <label for="guest-contact" class="block text-xs uppercase tracking-wider font-semibold text-charcoal/80 mb-2">Email or Phone *</label>
+                            <input type="text" id="guest-contact" required placeholder="meera@example.com or +91 98765 43210" class="w-full px-4 py-3 rounded-xl bg-cream/60 border border-charcoal/15 focus:border-terracotta focus:ring-2 focus:ring-terracotta/20 outline-none transition-all text-sm">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+                        <!-- Date -->
+                        <div>
+                            <label for="res-date" class="block text-xs uppercase tracking-wider font-semibold text-charcoal/80 mb-2">Date *</label>
+                            <input type="date" id="res-date" required class="w-full px-4 py-3 rounded-xl bg-cream/60 border border-charcoal/15 focus:border-terracotta focus:ring-2 focus:ring-terracotta/20 outline-none transition-all text-sm">
+                        </div>
+                        <!-- Time Slot -->
+                        <div>
+                            <label for="res-time" class="block text-xs uppercase tracking-wider font-semibold text-charcoal/80 mb-2">Time Slot *</label>
+                            <select id="res-time" required class="w-full px-4 py-3 rounded-xl bg-cream/60 border border-charcoal/15 focus:border-terracotta focus:ring-2 focus:ring-terracotta/20 outline-none transition-all text-sm">
+                                <option value="">Select time</option>
+                                <option value="12:30 PM">12:30 PM (Lunch)</option>
+                                <option value="1:30 PM">1:30 PM (Lunch)</option>
+                                <option value="2:30 PM">2:30 PM (Lunch)</option>
+                                <option value="7:00 PM">7:00 PM (Dinner)</option>
+                                <option value="8:00 PM">8:00 PM (Dinner)</option>
+                                <option value="9:00 PM">9:00 PM (Dinner)</option>
+                                <option value="9:30 PM">9:30 PM (Late Dinner)</option>
+                            </select>
+                        </div>
+                        <!-- Party Size -->
+                        <div>
+                            <label for="res-guests" class="block text-xs uppercase tracking-wider font-semibold text-charcoal/80 mb-2">Party Size *</label>
+                            <select id="res-guests" required class="w-full px-4 py-3 rounded-xl bg-cream/60 border border-charcoal/15 focus:border-terracotta focus:ring-2 focus:ring-terracotta/20 outline-none transition-all text-sm">
+                                <option value="1 Guest">1 Guest</option>
+                                <option value="2 Guests" selected>2 Guests</option>
+                                <option value="3 Guests">3 Guests</option>
+                                <option value="4 Guests">4 Guests</option>
+                                <option value="5 Guests">5 Guests</option>
+                                <option value="6 Guests">6 Guests</option>
+                                <option value="7 Guests">7 Guests</option>
+                                <option value="8 Guests">8 Guests</option>
+                                <option value="9 Guests">9 Guests</option>
+                                <option value="10+ Guests">10+ Guests</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Seating Preference -->
+                    <div>
+                        <span class="block text-xs uppercase tracking-wider font-semibold text-charcoal/80 mb-3">Seating Preference</span>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            <label class="cursor-pointer">
+                                <input type="radio" name="seating" value="Indoor Dining" checked class="peer sr-only">
+                                <div class="text-center px-4 py-3 rounded-xl border border-charcoal/15 bg-cream/40 peer-checked:bg-charcoal peer-checked:text-cream peer-checked:border-charcoal text-sm font-medium transition-all">
+                                    Indoor Dining
+                                </div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="seating" value="Garden Patio" class="peer sr-only">
+                                <div class="text-center px-4 py-3 rounded-xl border border-charcoal/15 bg-cream/40 peer-checked:bg-charcoal peer-checked:text-cream peer-checked:border-charcoal text-sm font-medium transition-all">
+                                    Garden Patio
+                                </div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="seating" value="Chef's Counter" class="peer sr-only">
+                                <div class="text-center px-4 py-3 rounded-xl border border-charcoal/15 bg-cream/40 peer-checked:bg-charcoal peer-checked:text-cream peer-checked:border-charcoal text-sm font-medium transition-all">
+                                    Chef's Counter
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Special Requests -->
+                    <div>
+                        <label for="res-notes" class="block text-xs uppercase tracking-wider font-semibold text-charcoal/80 mb-2">Special Requests (Optional)</label>
+                        <textarea id="res-notes" rows="3" placeholder="Allergies, anniversary celebration, high chair, etc." class="w-full px-4 py-3 rounded-xl bg-cream/60 border border-charcoal/15 focus:border-terracotta focus:ring-2 focus:ring-terracotta/20 outline-none transition-all text-sm resize-none"></textarea>
+                    </div>
+
+                    <!-- Validation Error Box -->
+                    <div id="form-error" class="hidden p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-sm font-medium"></div>
+
+                    <button type="submit" class="w-full py-4 rounded-full bg-terracotta hover:bg-terracottaDark text-white font-semibold tracking-wide transition-all shadow-lg shadow-terracotta/25">
+                        Confirm Reservation
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. Testimonials / Guest Reviews -->
+    <section class="py-20 bg-creamDark/60 border-t border-charcoal/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12 reveal">
+                <span class="text-xs uppercase tracking-[0.25em] text-terracotta font-semibold">Guest Voices</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-charcoal mt-2">Memorable Evenings</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-white p-8 rounded-2xl border border-charcoal/5 shadow-sm reveal">
+                    <div class="flex text-gold mb-4" aria-label="5 out of 5 stars">
+                        ★★★★★
+                    </div>
+                    <p class="text-charcoal/80 italic text-sm sm:text-base leading-relaxed mb-6">
+                        "Sitting at the Chef's Counter watching the hearth flames while sipping a smoked saffron tonic was unforgettable. The lamb rack melted on the fork."
+                    </p>
+                    <p class="font-serif font-bold text-charcoal">Ananya Rao</p>
+                    <p class="text-xs text-charcoal/50">Verified Diner</p>
+                </div>
+
+                <div class="bg-white p-8 rounded-2xl border border-charcoal/5 shadow-sm reveal">
+                    <div class="flex text-gold mb-4" aria-label="5 out of 5 stars">
+                        ★★★★★
+                    </div>
+                    <p class="text-charcoal/80 italic text-sm sm:text-base leading-relaxed mb-6">
+                        "Warm, intimate lighting and deeply thoughtful hospitality. Their blistered wood-fired flatbreads and wild morel risotto are unmatched in the city."
+                    </p>
+                    <p class="font-serif font-bold text-charcoal">Vikramaditya Menon</p>
+                    <p class="text-xs text-charcoal/50">Food Critic</p>
+                </div>
+
+                <div class="bg-white p-8 rounded-2xl border border-charcoal/5 shadow-sm reveal">
+                    <div class="flex text-gold mb-4" aria-label="5 out of 5 stars">
+                        ★★★★★
+                    </div>
+                    <p class="text-charcoal/80 italic text-sm sm:text-base leading-relaxed mb-6">
+                        "We celebrated our anniversary on the garden patio. Every course arrived perfectly paced, and the charred fig &amp; cardamom tart ended the night beautifully."
+                    </p>
+                    <p class="font-serif font-bold text-charcoal">Priya &amp; Karthik S.</p>
+                    <p class="text-xs text-charcoal/50">Verified Diners</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. Footer & Contact Section -->
+    <footer id="contact" class="bg-charcoal text-cream pt-20 pb-10 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 pb-14 border-b border-white/10">
+                <!-- Brand & Socials -->
+                <div>
+                    <a href="#hero" class="font-serif text-2xl font-semibold tracking-wide text-cream">
+                        Saffron <span class="text-terracotta">&amp;</span> Ember
+                    </a>
+                    <p class="text-cream/65 text-sm mt-4 leading-relaxed">
+                        Seasonal wood-fired dining rooted in craft, local harvests, and the timeless warmth of an open hearth.
+                    </p>
+                    <div class="flex space-x-3 mt-6">
+                        <a href="#" aria-label="Instagram" class="w-9 h-9 rounded-full bg-white/5 hover:bg-terracotta flex items-center justify-center transition-colors">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                        </a>
+                        <a href="#" aria-label="Facebook" class="w-9 h-9 rounded-full bg-white/5 hover:bg-terracotta flex items-center justify-center transition-colors">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M9 8h-3v4h3v12h5v-12h3.642l.358-4h-4v-1.667c0-.955.192-1.333 1.115-1.333h2.885v-5h-3.808c-3.596 0-5.192 1.583-5.192 4.615v3.385z"/></svg>
+                        </a>
+                        <a href="#" aria-label="X" class="w-9 h-9 rounded-full bg-white/5 hover:bg-terracotta flex items-center justify-center transition-colors">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Visit Us -->
+                <div>
+                    <h4 class="font-serif text-lg font-bold text-gold mb-4">Visit Us</h4>
+                    <p class="text-sm text-cream/70 leading-relaxed">
+                        42 Heritage Lane, Indiranagar<br>
+                        Bengaluru, KA 560038
+                    </p>
+                    <p class="text-sm text-cream/70 mt-4">
+                        <a href="tel:+918041234567" class="hover:text-gold transition-colors">+91 80 4123 4567</a><br>
+                        <a href="mailto:hello@saffronandember.in" class="hover:text-gold transition-colors">hello@saffronandember.in</a>
+                    </p>
+                </div>
+
+                <!-- Opening Hours -->
+                <div>
+                    <h4 class="font-serif text-lg font-bold text-gold mb-4">Hours</h4>
+                    <ul class="space-y-2 text-sm text-cream/70">
+                        <li class="flex justify-between"><span>Lunch (Tue – Sun)</span><span>12:30 – 3:30 PM</span></li>
+                        <li class="flex justify-between"><span>Dinner (Tue – Sun)</span><span>7:00 – 11:00 PM</span></li>
+                        <li class="flex justify-between text-terracotta"><span>Monday</span><span>Closed</span></li>
+                    </ul>
+                </div>
+
+                <!-- Newsletter -->
+                <div>
+                    <h4 class="font-serif text-lg font-bold text-gold mb-4">Seasonal Notes</h4>
+                    <p class="text-xs text-cream/65 mb-4">Receive invitations to wine dinners and seasonal menu launches.</p>
+                    <form id="newsletter-form" class="flex flex-col sm:flex-row gap-2">
+                        <input type="email" id="newsletter-email" required placeholder="Your email address" class="flex-1 px-4 py-2.5 rounded-full bg-white/5 border border-white/15 text-sm text-cream placeholder:text-cream/40 focus:border-gold outline-none">
+                        <button type="submit" class="px-5 py-2.5 rounded-full bg-terracotta hover:bg-terracottaDark text-white text-sm font-semibold transition-colors">
+                            Join
+                        </button>
+                    </form>
+                    <p id="newsletter-msg" class="hidden text-xs text-gold mt-2"></p>
+                </div>
+            </div>
+
+            <div class="pt-8 text-center text-xs text-cream/50">
+                &copy; 2026 Saffron &amp; Ember Restaurant. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Confirmation Modal -->
+    <div id="confirmation-modal" class="fixed inset-0 z-[100] hidden items-center justify-center bg-charcoal/80 backdrop-blur-sm p-4">
+        <div class="bg-cream text-charcoal rounded-3xl max-w-md w-full p-8 shadow-2xl border border-gold/30 text-center transform transition-all">
+            <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center mx-auto mb-5">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                </svg>
+            </div>
+            <h3 class="font-serif text-3xl font-bold mb-2">Table Reserved</h3>
+            <p class="text-sm text-charcoal/70 mb-6">We look forward to welcoming you around the hearth.</p>
+            
+            <div id="modal-summary" class="bg-creamDark/70 rounded-2xl p-5 text-left text-sm space-y-2 mb-6 border border-charcoal/5">
+                <!-- Summary injected by JS -->
+            </div>
+
+            <button id="close-modal-btn" class="w-full py-3.5 rounded-full bg-charcoal text-cream font-semibold hover:bg-terracotta transition-colors">
+                Done
+            </button>
+        </div>
+    </div>
+
+    <!-- JavaScript Logic -->
+    <script>
+        // Menu Data
+        const menuItems = [
+            {
+                name: "Charred Burrata & Heirloom Fig",
+                category: "Starters",
+                price: "₹680",
+                description: "Creamy local burrata paired with blistered figs, toasted pistachios, pomegranate molasses, and saffron-infused olive oil.",
+                tags: ["V", "GF"]
+            },
+            {
+                name: "Smoked Jackfruit Galouti",
+                category: "Starters",
+                price: "₹540",
+                description: "Melt-in-the-mouth spiced jackfruit medallions served atop crisp saffron flatbread with mint-apple chutney.",
+                tags: ["V", "Spicy"]
+            },
+            {
+                name: "Ember-Seared Scallops",
+                category: "Starters",
+                price: "₹920",
+                description: "Hand-dived scallops over roasted cauliflower purée, crispy curry leaves, and citrus brown butter.",
+                tags: ["GF"]
+            },
+            {
+                name: "Blistered Sweet Corn Ribs",
+                category: "Starters",
+                price: "₹460",
+                description: "Char-grilled corn dusted with smoked paprika, lime zest, and vegan chipotle aioli.",
+                tags: ["VG", "GF", "Spicy"]
+            },
+            {
+                name: "Saffron & Sumac Lamb Rack",
+                category: "Mains",
+                price: "₹1,450",
+                description: "Oak-smoked lamb chops with saffron-honey jus, charred heirloom carrots, and smoked garlic labneh.",
+                tags: ["GF"]
+            },
+            {
+                name: "Wild Morel & Saffron Risotto",
+                category: "Mains",
+                price: "₹890",
+                description: "Carnaroli rice simmered in Kashmir saffron broth with wood-roasted morels, aged parmesan, and truffle oil.",
+                tags: ["V", "GF"]
+            },
+            {
+                name: "Coconut & Kokum Sea Bass",
+                category: "Mains",
+                price: "₹1,120",
+                description: "Pan-roasted coastal sea bass in a fragrant saffron-kokum broth with wilted greens and crispy shallots.",
+                tags: ["GF"]
+            },
+            {
+                name: "Charred Cauliflower Steak",
+                category: "Mains",
+                price: "₹690",
+                description: "Slow-roasted heirloom cauliflower over turmeric-tahini cream with toasted pine nuts and herb oil.",
+                tags: ["VG", "GF"]
+            },
+            {
+                name: "Truffle Mushroom Flatbread",
+                category: "Wood-Fired",
+                price: "₹640",
+                description: "Sourdough crust blistered at 450°C with wild mushrooms, fior di latte, thyme, and black truffle honey.",
+                tags: ["V"]
+            },
+            {
+                name: "Smoked Harissa Chicken",
+                category: "Wood-Fired",
+                price: "₹840",
+                description: "Half organic chicken marinated in rose harissa, roasted in the brick oven with charred lemon and herb jus.",
+                tags: ["GF", "Spicy"]
+            },
+            {
+                name: "Garlic & Nigella Sourdough Naan",
+                category: "Wood-Fired",
+                price: "₹280",
+                description: "48-hour fermented flatbread brushed with cultured saffron butter and toasted nigella seeds.",
+                tags: ["V"]
+            },
+            {
+                name: "Charred Fig & Cardamom Tart",
+                category: "Desserts",
+                price: "₹480",
+                description: "Almond frangipane tart topped with caramelized figs, green cardamom cream, and toasted honey.",
+                tags: ["V"]
+            },
+            {
+                name: "Saffron Pistachio Panna Cotta",
+                category: "Desserts",
+                price: "₹440",
+                description: "Silky saffron-steeped cream set with roasted Iranian pistachios and rose petal syrup.",
+                tags: ["V", "GF"]
+            },
+            {
+                name: "Dark Chocolate Ember Mousse",
+                category: "Desserts",
+                price: "₹520",
+                description: "70% Idukki dark chocolate mousse with smoked sea salt, espresso crumble, and candied orange.",
+                tags: ["VG", "GF"]
+            },
+            {
+                name: "Smoked Saffron Tonic",
+                category: "Drinks",
+                price: "₹360",
+                description: "Non-alcoholic botanical elixir with saffron infusion, rosemary smoke, citrus bitters, and artisanal tonic.",
+                tags: ["VG", "GF"]
+            },
+            {
+                name: "Charred Grapefruit Paloma",
+                category: "Drinks",
+                price: "₹680",
+                description: "Agave spirit, flame-kissed ruby grapefruit, smoked salt rim, and sparkling lime soda.",
+                tags: ["VG", "GF"]
+            }
+        ];
+
+        const tagStyles = {
+            V: "bg-emerald-100 text-emerald-800",
+            VG: "bg-teal-100 text-teal-800",
+            GF: "bg-amber-100 text-amber-800",
+            Spicy: "bg-rose-100 text-rose-800"
+        };
+
+        const menuGrid = document.getElementById('menu-grid');
+        const menuTabs = document.querySelectorAll('.menu-tab');
+
+        function renderMenu(category = 'All') {
+            const filtered = category === 'All' 
+                ? menuItems 
+                : menuItems.filter(item => item.category === category);
+
+            menuGrid.innerHTML = filtered.map(item => `
+                <div class="menu-item-card bg-white p-6 rounded-2xl border border-charcoal/5 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-start justify-between gap-4">
+                            <h3 class="font-serif text-xl font-bold text-charcoal">${item.name}</h3>
+                            <span class="font-semibold text-terracotta whitespace-nowrap">${item.price}</span>
+                        </div>
+                        <p class="text-sm text-charcoal/70 mt-2 leading-relaxed">${item.description}</p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2 mt-4 pt-3 border-t border-charcoal/5">
+                        <span class="text-[11px] uppercase tracking-wider text-charcoal/45 font-medium mr-1">${item.category}</span>
+                        ${item.tags.map(tag => `
+                            <span class="px-2 py-0.5 rounded text-[11px] font-semibold ${tagStyles[tag] || 'bg-gray-100 text-gray-800'}">${tag}</span>
+                        `).join('')}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        menuTabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                menuTabs.forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+                renderMenu(tab.dataset.category);
+            });
+        });
+
+        // Initial Menu Render
+        renderMenu('All');
+
+        // Mobile Navigation Toggle
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const iconOpen = document.getElementById('menu-icon-open');
+        const iconClose = document.getElementById('menu-icon-close');
+
+        function toggleMobileMenu() {
+            mobileMenu.classList.toggle('hidden');
+            iconOpen.classList.toggle('hidden');
+            iconClose.classList.toggle('hidden');
+        }
+
+        mobileBtn.addEventListener('click', toggleMobileMenu);
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => {
+                if (!mobileMenu.classList.contains('hidden')) toggleMobileMenu();
+            });
+        });
+
+        // Set default reservation date to today
+        const dateInput = document.getElementById('res-date');
+        const today = new Date().toISOString().split('T')[0];
+        dateInput.setAttribute('min', today);
+        dateInput.value = today;
+
+        // Reservation Form Handling & Modal
+        const reservationForm = document.getElementById('reservation-form');
+        const formError = document.getElementById('form-error');
+        const modal = document.getElementById('confirmation-modal');
+        const modalSummary = document.getElementById('modal-summary');
+        const closeModalBtn = document.getElementById('close-modal-btn');
+
+        reservationForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('guest-name').value.trim();
+            const contact = document.getElementById('guest-contact').value.trim();
+            const date = document.getElementById('res-date').value;
+            const time = document.getElementById('res-time').value;
+            const guests = document.getElementById('res-guests').value;
+            const seating = document.querySelector('input[name="seating"]:checked').value;
+            const notes = document.getElementById('res-notes').value.trim();
+
+            if (!name || !contact || !date || !time) {
+                formError.textContent = 'Please complete all required fields (Name, Contact, Date, and Time Slot).';
+                formError.classList.remove('hidden');
+                return;
+            }
+
+            formError.classList.add('hidden');
+
+            modalSummary.innerHTML = `
+                <div class="flex justify-between"><span class="text-charcoal/60">Guest:</span><span class="font-semibold">${name}</span></div>
+                <div class="flex justify-between"><span class="text-charcoal/60">Date:</span><span class="font-semibold">${date}</span></div>
+                <div class="flex justify-between"><span class="text-charcoal/60">Time:</span><span class="font-semibold">${time}</span></div>
+                <div class="flex justify-between"><span class="text-charcoal/60">Party Size:</span><span class="font-semibold">${guests}</span></div>
+                <div class="flex justify-between"><span class="text-charcoal/60">Seating:</span><span class="font-semibold">${seating}</span></div>
+                <div class="flex justify-between"><span class="text-charcoal/60">Contact:</span><span class="font-semibold">${contact}</span></div>
+                ${notes ? `<div class="pt-2 border-t border-charcoal/10"><span class="text-charcoal/60 block text-xs">Special Request:</span><span class="italic">${notes}</span></div>` : ''}
+            `;
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            reservationForm.reset();
+            dateInput.value = today;
+        });
+
+        closeModalBtn.addEventListener('click', () => {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        });
+
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+        });
+
+        // Newsletter Form Handling
+        const newsletterForm = document.getElementById('newsletter-form');
+        const newsletterMsg = document.getElementById('newsletter-msg');
+
+        newsletterForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const email = document.getElementById('newsletter-email').value.trim();
+            if (email) {
+                newsletterMsg.textContent = 'Thank you for subscribing to our seasonal notes.';
+                newsletterMsg.classList.remove('hidden');
+                newsletterForm.reset();
+            }
+        });
+
+        // Scroll Reveal Observer
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    revealObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.12 });
+
+        document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+    </script>
+</body>
+</html>
